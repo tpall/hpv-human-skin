@@ -1,0 +1,8 @@
+name: transcript_classify
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - subread>=2.0
+  - samtools>=1.17
+  - python>=3.10
