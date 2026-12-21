@@ -28,7 +28,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-    ROOT, 'manuscript/supplementary_data_unscreened_libraries.tsv')
+    ROOT, 'analysis/data/supplementary_data_unscreened_libraries.tsv')
 
 # (cohort label, run directory, samplesheet relative to it)
 RUNS = [('sweep', 'results_full_v2', 'metadata/samplesheet_enriched.csv'),

@@ -11,10 +11,8 @@ Attribution 4.0 International licence (CC BY 4.0).
 The tabular data produced by this project, in any format (`.tsv`, `.csv`):
 
 - the supplementary data tables of the manuscript
-  (`manuscript/supplementary_data_*.tsv`);
-- the derived result tables the manuscript reads (in `manuscript/`,
-  `dna_rna_triangulation/`, `trace_decomposition/`, `results_junction/`,
-  `results_e1e2/` and `results_cervix_graded_e1e2/`);
+  (`analysis/data/supplementary_data_*.tsv`);
+- the other tables the analysis reads and writes (in `analysis/data/`);
 - the curation tables in `assets/`.
 
 ## What it does not cover

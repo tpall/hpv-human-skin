@@ -9,7 +9,7 @@
 # Detect HPV integration from reads: virus-host chimeric junctions.
 #
 # Rationale: the assembly-based test failed (see
-# dna_rna_triangulation/REPORT_e2_integration_negative.md) because an integrated
+# E2-integrity analysis of assembled contigs) because an integrated
 # genome does not assemble across the junction. Reads do span it. STAR's chimeric
 # detection against a COMBINED human+HPV index calls exactly those reads, which is
 # the standard route for virus-host fusion discovery in RNA-seq.

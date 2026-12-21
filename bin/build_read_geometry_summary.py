@@ -23,8 +23,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-    ROOT, 'manuscript/read_geometry_summary.tsv')
-UNSCR = os.path.join(ROOT, 'manuscript/supplementary_data_unscreened_libraries.tsv')
+    ROOT, 'analysis/data/read_geometry_summary.tsv')
+UNSCR = os.path.join(ROOT, 'analysis/data/supplementary_data_unscreened_libraries.tsv')
 MINLEN = 36
 
 geom = {}

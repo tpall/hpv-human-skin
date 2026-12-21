@@ -29,7 +29,7 @@ for site in ('skin', 'vaginal', 'gut', 'anogenital_wart', 'cervical_cin', 'cervi
         rows.append(dict(site=site, contig_set=lab, n=len(sub), n_E1=len(e1),
                          n_E2=sum(1 for c in sub if has(c, 'E2')), n_E2_given_E1=both,
                          pct_E2_given_E1=round(100 * both / len(e1), 1) if e1 else ''))
-out = os.path.join(os.environ["REPO"], "dna_rna_triangulation", "e2_integrity_by_site.tsv")
+out = os.path.join(os.environ["REPO"], "analysis", "data", "e2_integrity_by_site.tsv")
 with open(out, 'w', newline='') as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), delimiter='\t')
     w.writeheader(); w.writerows(rows)

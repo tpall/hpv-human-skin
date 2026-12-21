@@ -28,13 +28,13 @@
 
 suppressPackageStartupMessages({ library(tidyverse); library(optparse) })
 
-# Sample-group colours, shared with manuscript/figure_orf.R so that a group is
+# Sample-group colours, shared with analysis/figure_orf.R so that a group is
 # the same colour in Figure 2, Figure S1 and Figure 3C. Resolved relative to this
 # script as well as to the working directory, since it is run both from the repo
 # root (bin/rebuild_reframe_fixed.sh) and standalone.
-.pal_candidates <- c("manuscript/_palette.R",
+.pal_candidates <- c("analysis/_palette.R",
   file.path(dirname(sub("^--file=", "",
-    c(grep("^--file=", commandArgs(), value = TRUE), "")[1])), "..", "manuscript", "_palette.R"))
+    c(grep("^--file=", commandArgs(), value = TRUE), "")[1])), "..", "analysis", "_palette.R"))
 source(.pal_candidates[file.exists(.pal_candidates)][1])
 
 opt <- parse_args(OptionParser(option_list = list(

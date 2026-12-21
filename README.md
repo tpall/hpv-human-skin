@@ -16,22 +16,44 @@ This repository contains a Nextflow DSL2 workflow that identifies human papillom
 | Path | Contents |
 |---|---|
 | `main.nf`, `workflows/`, `modules/`, `conf/`, `nextflow.config` | The Nextflow workflow and its configuration |
-| `bin/` | Scripts called by the workflow, the chunked driver (`run_chunked.sh`), reference builders, and stand-alone analysis and curation scripts |
+| `bin/` | Scripts called by the workflow, the chunked driver (`run_chunked.sh`), reference builders, and the scripts that derive tables from the workflow outputs |
 | `envs/`, `setup.sh` | Environments and the one-time reference build |
 | `assets/` | Curation tables (`tissue_categories.csv`, `tier_overrides.csv`) and the locally built references (not tracked) |
 | `hpc/` | SLURM submission script for junction calling |
 | `discover_lesions.sh`, `refetch_metadata.sh`, `run_contamination.sh` | SLURM scripts that must remain in the repository root, because they take their own location as the root |
 
-**Analysis for the manuscript**
+**Statistical analysis** (`analysis/`)
 
 | Path | Contents |
 |---|---|
-| `manuscript/` | Statistical models (`results_models.R`, `bayesian_models.R`), figure scripts, the derived tables they read, and the supplementary data tables (Data S1 to S3) |
-| `dna_rna_triangulation/` | Comparison of the skin DNA reservoir with RNA activity (Figure 5) |
-| `trace_decomposition/` | Composition of the trace-level signal (Figure S2) |
-| `results_junction/`, `results_e1e2/`, `results_cervix_graded_e1e2/` | Small derived tables: virus-host junctions and E1:E2 ratios |
+| `analysis/results_models.R`, `bayesian_models.R` | The statistical models; every number quoted in the manuscript is computed here |
+| `analysis/figure_*.R`, `decompose_trace.py` | One script per figure (see below) |
+| `analysis/shen_*.R`, `skin_dna_vs_rna_corrected.R`, `build_skin_run_exclusions.py` | Comparison of the skin DNA reservoir with RNA activity |
+| `analysis/_paths.R`, `_helpers.R`, `_palette.R`, `_type_norm.R` | Shared paths, table builders and colours |
+| `analysis/data/` | Every table the analysis reads or writes, including the supplementary data tables (Data S1 to S3) |
+| `analysis/ethics_audit/` | The study-level provenance audit behind Data S3 |
+| `analysis/freeze_inputs.sh`, `get_aggregated_outputs.sh`, `build_zenodo_package.sh` | Data handling: copying derived tables from the workflow results, unpacking the data deposit, and building it |
 
-Workflow outputs (`results_*/`, `work/`) are large and are not tracked; only the derived tables listed above are included. The per-library outputs are deposited separately (see `manuscript/zenodo_README.md`).
+Workflow outputs (`results_*/`, `work/`) are large and are not tracked.
+
+## Reproducing the analysis
+
+The statistical analysis does not require the workflow to be run again. It reads the tables in `analysis/data/` and the per-library workflow outputs, which are deposited at Zenodo (<https://doi.org/10.5281/zenodo.25490192>).
+
+```bash
+bash analysis/get_aggregated_outputs.sh      # download and unpack the per-library outputs
+Rscript analysis/results_models.R            # models and all quoted statistics
+Rscript analysis/figure_integration.R        # Figure 1
+Rscript analysis/figure_orf.R                # Figure 3
+Rscript analysis/figure_genus.R              # Figure 4
+Rscript analysis/figure_reservoir.R          # Figures 5 and S4
+python3 analysis/decompose_trace.py && Rscript analysis/figure_trace_decomposition.R   # Figure S2
+Rscript analysis/figure_type_grid.R          # Figure S3
+Rscript analysis/bayesian_models.R && Rscript analysis/figure_bayes.R                  # Figure S5
+Rscript analysis/figure_cohort_flow.R        # Figure S6
+```
+
+Figures are written to `analysis/figures/`. Figures 2 and S1 are drawn by `bin/hpv_rpm_contrast.R` at the step that assigns libraries to sample groups from the workflow outputs (`bin/rebuild_reframe_fixed.sh`); its result is the table `analysis/data/hpv_rpm_per_sample.tsv`. The scripts require R with the tidyverse, here, cowplot, patchwork, ggrepel, jsonlite and, for the Bayesian models, rstanarm.
 
 ## Workflow overview
 

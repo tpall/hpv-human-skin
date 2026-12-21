@@ -18,7 +18,7 @@
 #
 # Run: Rscript bin/library_chemistry_covariate.R
 suppressPackageStartupMessages({library(tidyverse); library(here)})
-source(here("manuscript/_paths.R"))
+source(here("analysis/_paths.R"))
 options(width = 200)
 
 CHEM_LEVELS <- c("unspecified", "polyA", "rRNA_depleted", "random_primed",
@@ -37,7 +37,7 @@ rp <- read_tsv(rpm_per_sample_tsv(), show_col_types = FALSE) %>%
 ch <- read_tsv(here("results_reframe_fixed/library_chemistry.tsv"),
                show_col_types = FALSE)
 
-# Same control-calibrated floor as manuscript/results_models.R, recomputed here
+# Same control-calibrated floor as analysis/results_models.R, recomputed here
 # so this script stands alone.
 floor_rpm <- rp %>% filter(tier == "control_productive", !is_cell_line, rpm > 0) %>%
   pull(rpm) %>% quantile(.05, na.rm = TRUE)

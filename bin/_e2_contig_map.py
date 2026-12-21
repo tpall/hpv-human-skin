@@ -17,7 +17,7 @@ Cancer/dysplasia assignment wins over the metagenome one if a run has both.
 """
 import csv, os, sys
 
-d = os.path.join(os.environ["REPO"], "dna_rna_triangulation")
+d = os.path.join(os.environ["REPO"], "analysis", "data")
 
 SITE = {'skin':    {'human skin metagenome', 'skin metagenome'},
         'vaginal': {'vaginal metagenome', 'human vaginal metagenome'},

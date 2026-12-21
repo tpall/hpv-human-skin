@@ -27,7 +27,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-    ROOT, 'manuscript/supplementary_data_accessions.tsv')
+    ROOT, 'analysis/data/supplementary_data_accessions.tsv')
 BURDEN = os.path.join(ROOT, 'results_reframe_fixed/hpv_rpm_per_sample.tsv')
 
 RUNS = [('sweep', 'results_full_v2', 'metadata/samplesheet_enriched.csv'),

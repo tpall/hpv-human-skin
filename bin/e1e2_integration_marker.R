@@ -32,7 +32,7 @@ suppressPackageStartupMessages({
   library(tidyverse); library(here); library(optparse); library(cowplot)
 })
 theme_set(theme_cowplot(font_size = 11))
-source(here("manuscript/_paths.R"))
+source(here("analysis/_paths.R"))
 
 opt <- parse_args(OptionParser(option_list = list(
   make_option("--outdir", default = "results_e1e2"),

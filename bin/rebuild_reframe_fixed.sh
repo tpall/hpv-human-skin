@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Rebuild results_reframe_fixed/ — the tier table the manuscript reads.
+# Rebuild results_reframe_fixed/, the sample-group table the analysis reads
+# (frozen into analysis/data/ at the end).
 #
 # The lesion cohort is NOT one results dir. The published table has 987 lesion
 # libraries, which is the union of results_lesions_csc/aggregated (757) and
@@ -60,30 +61,35 @@ n=$(( $(wc -l < "$OUTDIR/hpv_rpm_per_sample.tsv") - 1 ))
 echo "rows: $n (expected 10826)"
 [ "$n" -eq 10826 ] || echo "WARNING: row count differs from the published cohort" >&2
 
+# Freeze the tables the analysis reads into analysis/data/ (it reads nothing
+# from the results directories).
+bash analysis/freeze_inputs.sh >/dev/null && echo "froze analysis/data/"
+
 # Everything downstream of the tier table. These are NOT rebuilt by the
 # manuscript render: figure2/figureS1 are copies of this script's plots,
 # figure4 and figureS3 come from separate scripts, and bayes_summary.rds is read from disk by
 # manuscript_short.qmd, so a stale one silently keeps the old posteriors.
 if [ "$OUTDIR" = "results_reframe_fixed" ]; then
-  cp "$OUTDIR/hpv_rpm_contrast.png"        manuscript/figure2.png
-  cp "$OUTDIR/hpv_rpm_contrast.pdf"        manuscript/figure2.pdf
-  cp "$OUTDIR/depth_matched_detection.png" manuscript/figureS1.png
-  cp "$OUTDIR/depth_matched_detection.pdf" manuscript/figureS1.pdf
-  echo "refreshed manuscript/figure2.{png,pdf}, figureS1.{png,pdf}"
-  Rscript manuscript/figure_genus.R >/dev/null && echo "refreshed manuscript/figure4.{png,pdf}"
-  Rscript manuscript/figure_type_grid.R >/dev/null && echo "refreshed manuscript/figureS3.{png,pdf}"
-  Rscript manuscript/bayesian_models.R >/dev/null && echo "refit manuscript/bayes_summary.{rds,tsv}"
-  Rscript manuscript/figure_bayes.R >/dev/null &&
-    echo "refreshed manuscript/figureS5.{png,pdf}"
+  F=analysis/figures; mkdir -p "$F"
+  cp "$OUTDIR/hpv_rpm_contrast.png"        "$F/figure2.png"
+  cp "$OUTDIR/hpv_rpm_contrast.pdf"        "$F/figure2.pdf"
+  cp "$OUTDIR/depth_matched_detection.png" "$F/figureS1.png"
+  cp "$OUTDIR/depth_matched_detection.pdf" "$F/figureS1.pdf"
+  echo "refreshed $F/figure2.{png,pdf}, figureS1.{png,pdf}"
+  Rscript analysis/figure_genus.R >/dev/null && echo "refreshed figure4.{png,pdf}"
+  Rscript analysis/figure_type_grid.R >/dev/null && echo "refreshed figureS3.{png,pdf}"
+  Rscript analysis/bayesian_models.R >/dev/null && echo "refit analysis/data/bayes_summary.{rds,tsv}"
+  Rscript analysis/figure_bayes.R >/dev/null &&
+    echo "refreshed figureS5.{png,pdf}"
   # figureS2 reads the per-sample table and calibrates its own floor from it, and
   # figure5/figureS4 reach it through the type catalogue, so both go stale on a
   # cohort change exactly as silently as bayes_summary.rds does.
-  python3 trace_decomposition/decompose_trace.py >/dev/null &&
-    Rscript trace_decomposition/figure_trace_decomposition.R >/dev/null &&
-    echo "refreshed manuscript/figureS2.{png,pdf} + trace_numbers.tsv"
-  Rscript dna_rna_triangulation/shen_skin_dna_vs_rna.R >/dev/null 2>&1 &&
-    Rscript dna_rna_triangulation/skin_dna_vs_rna_corrected.R >/dev/null 2>&1 &&
-    Rscript manuscript/figure_reservoir.R >/dev/null &&
-    echo "refreshed manuscript/figure5.{png,pdf}, figureS4.{png,pdf} + reservoir_numbers.tsv"
-  echo "now re-render: quarto render manuscript/manuscript_short.qmd"
+  python3 analysis/decompose_trace.py >/dev/null &&
+    Rscript analysis/figure_trace_decomposition.R >/dev/null &&
+    echo "refreshed figureS2.{png,pdf} + trace_numbers.tsv"
+  Rscript analysis/shen_skin_dna_vs_rna.R >/dev/null 2>&1 &&
+    Rscript analysis/skin_dna_vs_rna_corrected.R >/dev/null 2>&1 &&
+    Rscript analysis/figure_reservoir.R >/dev/null &&
+    echo "refreshed figure5.{png,pdf}, figureS4.{png,pdf} + reservoir_numbers.tsv"
+  echo "figures and tables refreshed; re-render any document that quotes them"
 fi
