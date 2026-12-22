@@ -41,7 +41,8 @@ e <- read_tsv(E1E2, show_col_types = FALSE) %>%
 pA <- ggplot(e, aes(tier, log2_e1e2, colour = grp)) +
   geom_hline(yintercept = 0, linetype = "dashed", colour = "grey55") +
   geom_boxplot(outlier.shape = NA, width = 0.6, colour = "grey35", fill = NA) +
-  geom_jitter(width = 0.18, height = 0, size = 1.1, alpha = 0.55) +
+  geom_point(position = position_jitter(width = 0.18, height = 0, seed = 1),
+             size = 1.1, alpha = 0.55) +
   scale_x_discrete(labels = TLAB) +
   scale_colour_manual(values = c(`in vitro` = "#c0392b",
                                  `primary tissue` = "#2c6fbb"), name = NULL) +
